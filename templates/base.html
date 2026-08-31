@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Учет дронов ВС РФ{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="camouflage-accent"></div>
+    
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🛡️</div>
+                <div>
+                    <h1>ВС РОССИИ</h1>
+                    <p>Система учета БПЛА</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="/" class="nav-link">Главная</a>
+                <a href="/drones/" class="nav-link">Дроны</a>
+                {% if user.is_authenticated %}
+                    <a href="/admin/" class="nav-link">Админ-панель</a>
+                    <a href="/logout/" class="nav-link">Выход ({{ user.username }})</a>
+                {% else %}
+                    <a href="/login/" class="nav-link">Вход</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="security-notice">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text">© 2024 Система учета беспилотных летательных аппаратов ВС РФ</p>
+            <p class="footer-text">Все права защищены. Доступ только для авторизованного персонала.</p>
+        </div>
+    </footer>
+</body>
+</html>

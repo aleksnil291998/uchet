@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Дроны - Учет ВС РФ{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">🚁 Реестр дронов</h2>
+    </div>
+    
+    <!-- Фильтры -->
+    <form method="get" style="margin-bottom: 20px; padding: 20px; background: rgba(0,0,0,0.1); border-radius: 5px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+            <div>
+                <label class="form-label">Поиск</label>
+                <input type="text" name="search" class="form-control" value="{{ search_query }}" placeholder="Серийный номер, тактический...">
+            </div>
+            <div>
+                <label class="form-label">Подразделение</label>
+                <select name="division" class="form-control">
+                    <option value="">Все подразделения</option>
+                    {% for division in divisions %}
+                    <option value="{{ division.id }}" {% if request.GET.division == division.id|stringformat:"s" %}selected{% endif %}>
+                        {{ division.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="form-label">Состояние</label>
+                <select name="status" class="form-control">
+                    <option value="">Все состояния</option>
+                    {% for status in statuses %}
+                    <option value="{{ status.id }}" {% if request.GET.status == status.id|stringformat:"s" %}selected{% endif %}>
+                        {{ status.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="form-label">Тип дрона</label>
+                <select name="drone_type" class="form-control">
+                    <option value="">Все типы</option>
+                    {% for dtype in drone_types %}
+                    <option value="{{ dtype.id }}" {% if request.GET.drone_type == dtype.id|stringformat:"s" %}selected{% endif %}>
+                        {{ dtype.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top: 15px;">Применить фильтры</button>
+        <a href="/drones/" class="btn btn-secondary" style="margin-top: 15px;">Сбросить</a>
+    </form>
+    
+    <!-- Таблица -->
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Серийный №</th>
+                    <th>Тактический №</th>
+                    <th>Тип</th>
+                    <th>Подразделение</th>
+                    <th>Состояние</th>
+                    <th>Частота управления</th>
+                    <th>Частота видео</th>
+                    <th>Налет (ч)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for drone in drones %}
+                <tr>
+                    <td>{{ drone.serial_number }}</td>
+                    <td>{{ drone.tactical_number|default:"-" }}</td>
+                    <td>{{ drone.drone_type.name }}</td>
+                    <td>{{ drone.division.name|default:"-" }}</td>
+                    <td>
+                        <span class="badge" style="background: {{ drone.technical_status.color }}; color: white;">
+                            {{ drone.technical_status.name }}
+                        </span>
+                    </td>
+                    <td>{{ drone.control_frequency.name|default:"-" }}</td>
+                    <td>{{ drone.video_frequency.name|default:"-" }}</td>
+                    <td>{{ drone.flight_hours }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 40px;">
+                        Дронов не найдено
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div style="margin-top: 20px; text-align: right;">
+        <p>Всего: {{ drones.count }} дронов</p>
+    </div>
+</div>
+{% endblock %}

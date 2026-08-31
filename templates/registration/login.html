@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход в систему - ВС РФ{% endblock %}
+
+{% block content %}
+<div class="login-container" style="padding: 0; max-width: none;">
+    <div class="login-box">
+        <div class="login-logo">
+            <div style="font-size: 4rem; margin-bottom: 10px;">🛡️</div>
+            <h2>ВС РОССИИ</h2>
+            <p style="color: #666; margin-top: 5px;">Система учета БПЛА</p>
+        </div>
+        
+        {% if form.errors %}
+        <div class="security-notice">
+            Неверное имя пользователя или пароль
+        </div>
+        {% endif %}
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label" for="id_username">Имя пользователя</label>
+                <input type="text" name="username" id="id_username" class="form-control" required autofocus autocomplete="username">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="id_password">Пароль</label>
+                <input type="password" name="password" id="id_password" class="form-control" required autocomplete="current-password">
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                Войти в систему
+            </button>
+        </form>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; text-align: center; font-size: 0.85rem; color: #666;">
+            <p>⚠️ Доступ только для авторизованного персонала</p>
+            <p>Все действия логируются</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

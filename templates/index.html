@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная - Учет дронов ВС РФ{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">📊 Статистика по подразделению</h2>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ total_drones }}</div>
+            <div class="stat-label">Всего дронов</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ operational_drones }}</div>
+            <div class="stat-label">Боеспособны</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ maintenance_drones }}</div>
+            <div class="stat-label">На обслуживании</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ total_divisions }}</div>
+            <div class="stat-label">Подразделений</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">🚁 Последние добавленные дроны</h2>
+        <a href="/drones/" class="btn btn-primary">Все дроны</a>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Серийный номер</th>
+                    <th>Тип</th>
+                    <th>Подразделение</th>
+                    <th>Состояние</th>
+                    <th>Частота управления</th>
+                    <th>Частота видео</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for drone in recent_drones %}
+                <tr>
+                    <td>{{ drone.serial_number }}</td>
+                    <td>{{ drone.drone_type.name }}</td>
+                    <td>{{ drone.division.name|default:"-" }}</td>
+                    <td>
+                        <span class="badge" style="background: {{ drone.technical_status.color }}; color: white;">
+                            {{ drone.technical_status.name }}
+                        </span>
+                    </td>
+                    <td>{{ drone.control_frequency.name|default:"-" }}</td>
+                    <td>{{ drone.video_frequency.name|default:"-" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center;">Дронов пока нет в системе</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">⚠️ Требования безопасности</h2>
+    </div>
+    <ul style="line-height: 2;">
+        <li>✅ Все соединения защищены протоколом HTTPS</li>
+        <li>✅ Пароли должны содержать минимум 12 символов</li>
+        <li>✅ Сессия автоматически завершается через 1 час</li>
+        <li>✅ Все действия логируются в журнале аудита</li>
+        <li>✅ Доступ только для авторизованного персонала</li>
+        <li>✅ Частотные каналы требуют шифрования</li>
+    </ul>
+</div>
+{% endblock %}
